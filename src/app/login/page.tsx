@@ -7,6 +7,7 @@ import BallMark from "@/components/BallMark";
 import { BRAND } from "@/config/brand";
 import { useAuth } from "@/lib/auth";
 import { NOT_CONFIGURED, supabase } from "@/lib/supabase";
+import { PWAInstallModal } from "@/components/Pwa";
 
 export default function Login() {
   const { signIn, signUp } = useAuth();
@@ -27,11 +28,12 @@ export default function Login() {
 
   return (
     <div className="grid min-h-dvh bg-bg lg:grid-cols-2">
+     <PWAInstallModal />
+
       <div className="relative h-70 overflow-hdden lg:h-auto">
         <Image src="/images/hero-night-court.png" alt="" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_60%]" />
         
         <div className="absolute inset-0 bg-linear-to-t from-black via-[#0a2a6b]/50 to-black/30" />
-        <div className="absolute -bottom-30 h-40 inset-x-0 bg-linear-to-b from-background  via-[#0a2a6b]/50 to-black/30" />
       
 
         <div className="relative flex h-full flex-col justify-center p-6 text-white z-20 lg:p-12">   
