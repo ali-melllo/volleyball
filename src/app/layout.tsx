@@ -13,7 +13,11 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: "black-translucent" },
   icons: { icon: "/icons/icon-512.png", apple: "/icons/icon-512.png" },
 };
-export const viewport: Viewport = { viewportFit: "cover" };
+export const viewport: Viewport = { 
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover"
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
