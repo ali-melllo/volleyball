@@ -26,7 +26,7 @@ export default function NavProgress() {
   }, []);
   const dur = p === 75 ? 1.4 : 0.3;
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-60 h-1">
+    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-[env(safe-area-inset-top)] z-[60] h-1.5">
       <motion.div className="h-full rounded-r-full bg-linear-to-r from-brand via-gold to-brand" initial={false} animate={{ width: `${p}%`, opacity: show ? 1 : 0 }} transition={{ duration: dur, ease: "easeOut" }} />
       <motion.span className="absolute -top-1.5 text-xl leading-none" style={{ x: "-50%" }} initial={false} animate={{ left: `${p}%`, rotate: p * 8, opacity: show ? 1 : 0, y: [0, -5, 0] }} transition={{ duration: dur, y: { repeat: Infinity, duration: 0.5 } }}>🏐</motion.span>
     </div>
