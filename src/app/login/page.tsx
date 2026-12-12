@@ -27,10 +27,14 @@ export default function Login() {
 
   return (
     <div className="grid min-h-dvh bg-bg lg:grid-cols-2">
-      <div className="relative h-60 overflow-hidden lg:h-auto">
+      <div className="relative h-70 overflow-hdden lg:h-auto">
         <Image src="/images/hero-night-court.png" alt="" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_60%]" />
+        
         <div className="absolute inset-0 bg-linear-to-t from-black via-[#0a2a6b]/50 to-black/30" />
-        <div className="relative flex h-full flex-col justify-end p-6 text-white lg:p-12">
+        <div className="absolute -bottom-30 h-40 inset-x-0 bg-linear-to-b from-background  via-[#0a2a6b]/50 to-black/30" />
+      
+
+        <div className="relative flex h-full flex-col justify-center p-6 text-white z-20 lg:p-12">   
           <div className="mb-3 flex items-center gap-3"><BallMark size={44} /><span className="text-2xl font-bold">{BRAND.name}</span></div>
           <h1 className="text-3xl font-bold leading-tight lg:text-5xl">{BRAND.tagline}</h1>
           <p className="mt-2 max-w-sm text-sm text-white/75">Your crew’s private court: plan games, claim your spot and keep score.</p>
