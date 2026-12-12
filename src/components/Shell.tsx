@@ -86,7 +86,7 @@ function Gate({ children }: { children: React.ReactNode }) {
     if (user && login) router.replace("/");
   }, [user, loading, login, router]);
   if (loading || (!user && !login) || (user && login))
-    return <div className="grid min-h-dvh place-items-center"><motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }}><BallMark size={56} /></motion.div></div>;
+    return <div className="grid min-h-dvh place-items-center animate-bounce"><motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }}><BallMark size={56} /></motion.div></div>;
   return login ? <>{children}</> : <StoreProvider><Inner>{children}</Inner></StoreProvider>;
 }
 

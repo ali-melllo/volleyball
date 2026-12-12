@@ -48,16 +48,8 @@ export default function Court() {
   };
 
   return (
-    <div className="mx-auto max-w-md">
-      <div className="mb-3">
-        <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Game type, set when the game was confirmed">
-          {FORMAT_IDS.map((f) => <button key={f} role="radio" aria-checked={g.format === f} disabled className={`rounded-xl py-2 text-sm font-semibold disabled:cursor-not-allowed ${g.format === f ? "bg-ink text-bg" : "border border-line text-mute opacity-40"}`}>{FORMATS[f].label}</button>)}
-        </div>
-        <p className="mt-1.5 text-xs text-mute">{new Date(g.date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })} · game type is fixed when the game is confirmed.</p>
-      </div>
-      <div className="mb-3 grid grid-cols-2 gap-1 rounded-2xl border border-line bg-surface p-1">
-        {([["pick", "Pick your position"], ["team", "Team formation"]] as const).map(([m, l]) => <button key={m} onClick={() => setMode(m)} aria-pressed={mode === m} className={`rounded-xl py-2 text-sm font-medium ${mode === m ? "bg-brand text-white" : "text-mute"}`}>{l}</button>)}
-      </div>
+    <div className="mx-auto max-w-md -mt-2">
+      
       <svg data-reveal viewBox="0 0 360 520" className="w-full touch-manipulation drop-shadow-sm" role="group" aria-label={`Volleyball court, ${F.label}, net in the middle`}>
         <rect width="360" height="520" rx="22" style={{ fill: "var(--free)" }} />
         <rect x="24" y="40" width="312" height="440" rx="6" style={{ fill: "var(--court)" }} />
@@ -87,6 +79,15 @@ export default function Court() {
           );
         }))}
       </svg>
+      <div className="my-3">
+        <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Game type, set when the game was confirmed">
+          {FORMAT_IDS.map((f) => <button key={f} role="radio" aria-checked={g.format === f} disabled className={`rounded-xl py-2 text-sm font-semibold disabled:cursor-not-allowed ${g.format === f ? "bg-ink text-bg" : "border border-line text-mute opacity-40"}`}>{FORMATS[f].label}</button>)}
+        </div>
+        <p className="mt-1.5 text-xs text-mute">{new Date(g.date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })} · game type is fixed when the game is confirmed.</p>
+      </div>
+      <div className="mb-3 grid grid-cols-2 gap-1 rounded-2xl border border-line bg-surface p-1">
+        {([["pick", "Pick your position"], ["team", "Team formation"]] as const).map(([m, l]) => <button key={m} onClick={() => setMode(m)} aria-pressed={mode === m} className={`rounded-xl py-2 text-sm font-medium ${mode === m ? "bg-brand text-white" : "text-mute"}`}>{l}</button>)}
+      </div>
       <p className="mt-2 min-h-5 text-sm text-mute" role="status">{msg}</p>
       <div className="mt-3 flex gap-2">
         <button onClick={generate} disabled={s.players.length === 0} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand py-3 text-sm font-semibold text-white active:scale-95 disabled:opacity-50"><Dices size={18} />Random teams</button>

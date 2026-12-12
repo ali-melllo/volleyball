@@ -9,7 +9,7 @@ export default function BottomNav() {
   const path = usePathname();
   if (path === "/login") return null;
   return (
-    <nav aria-label="Main" className="fixed py-2 inset-x-0 bottom-0 z-40 border-t border-line bg-surface/90  backdrop-blur-lg md:hidden">
+    <nav aria-label="Main" className="fixed py-1 inset-x-0 bottom-0 z-40 border-t border-line bg-surface/90  backdrop-blur-lg md:hidden">
       <div className="grid grid-cols-6">
         {NAV.map(({ href, label, Icon }) => {
           const on = href === "/" ? path === "/" : path.startsWith(href);
