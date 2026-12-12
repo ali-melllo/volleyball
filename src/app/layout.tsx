@@ -1,0 +1,24 @@
+import type { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
+import "./globals.css";
+import Shell from "@/components/Shell";
+import BottomNav from "@/components/BottomNav";
+import NavProgress from "@/components/NavProgress";
+import PwaRegister from "@/components/PwaRegister";
+import { BRAND } from "@/config/brand";
+
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-poppins" });
+export const metadata: Metadata = {
+  title: BRAND.name, description: BRAND.tagline, applicationName: BRAND.name,
+  appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: "black-translucent" },
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" },
+};
+export const viewport: Viewport = { themeColor: "#1f5fd1", viewportFit: "cover" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${poppins.className} dark`}>
+      <body><NavProgress /><Shell>{children}</Shell><BottomNav /><PwaRegister /></body>
+    </html>
+  );
+}
