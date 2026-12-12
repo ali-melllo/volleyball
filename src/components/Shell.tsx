@@ -11,6 +11,7 @@ import { AuthProvider, useAuth } from "@/lib/auth";
 import { StoreProvider, useStore } from "@/lib/store";
 import BallMark from "@/components/BallMark";
 import UserMenu from "@/components/UserMenu";
+import Image from "next/image";
 
 const SEL = "main :is(h1,h2,p,section,li,article,[data-reveal])";
 
@@ -55,7 +56,16 @@ function Inner({ children }: { children: React.ReactNode }) {
         <div className="flex items-center justify-between gap-2"><UserMenu up />{themeBtn}</div>
       </aside>
       <header className="flex items-center justify-between gap-2 px-4 pt-4 md:justify-end md:px-8">
-        <span className="flex items-center gap-2 font-bold md:hidden"><BallMark size={26} />{BRAND.name}</span>
+        <div className="flex items-center text-lg gap-2 font-extrabold md:hidden">
+          <Image
+            alt={"volleyball"}
+            src={"/icons/logo.webp"}
+            height={500}
+            width={500}
+            className="size-10"
+          />
+          {BRAND.name}
+        </div>
         <div className="flex items-center gap-2"><span className="md:hidden"><UserMenu /></span>{<span className="md:hidden">{themeBtn}</span>}</div>
       </header>
       <main className="px-4 pb-28 pt-4 md:ml-60 md:px-8 md:pb-10">
