@@ -29,7 +29,7 @@ function Half({ n, bottom, flap }: { n: number; bottom?: boolean; flap?: boolean
   const pos = flap ? "inset-0" : bottom ? "inset-x-0 bottom-0 h-1/2" : "inset-x-0 top-0 h-1/2";
   return (
     <div className={`absolute overflow-hidden bg-[#1c1c22] ${pos} ${bottom ? "rounded-b-lg" : "rounded-t-lg"}`} style={{ backfaceVisibility: "hidden" }}>
-      <div className="flex h-[200%] items-center justify-center font-bold text-white [font-size:min(11vw,5rem)]" style={{ transform: bottom ? "translateY(-50%)" : undefined }}>{n}</div>
+      <div className="flex h-[200%] items-center justify-center font-bold text-white text-[min(11vw,5rem)]" style={{ transform: bottom ? "translateY(-50%)" : undefined }}>{n}</div>
     </div>
   );
 }
@@ -39,7 +39,7 @@ function Flip({ value }: { value: number }) {
   const [prev, setPrev] = useState(value); const [cur, setCur] = useState(value);
   useEffect(() => { if (value !== cur) { setPrev(cur); setCur(value); } }, [value, cur]);
   return (
-    <div className="relative aspect-[2/3] w-[16vw] max-w-24 [perspective:700px]">
+    <div className="relative aspect-2/3 w-[16vw] max-w-24 perspective-[700px]">
       <Half n={cur} /><Half n={prev} bottom />
       {prev !== cur && (
         <>
@@ -103,7 +103,7 @@ export default function Scoreboard() {
     <div className="mx-auto max-w-3xl">
       <h1 className="text-2xl font-bold">Live scoreboard</h1>
       <p className="mb-4 text-sm text-mute">Set {m.set} · first to {target(m)}, win by 2. Anyone with this page open sees points live.</p>
-      <div className="grid grid-cols-2 gap-3 rounded-3xl bg-[#0b0b0e] p-3 sm:p-6">
+      <div className="grid grid-cols-2 gap-3 rounded-3xl bg-bg [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] transform-gpu dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset] shadow-2xl p-3 sm:p-6">
         {(["A", "B"] as Side[]).map((side) => (
           <div key={side} className="flex flex-col items-center gap-3 rounded-2xl p-2">
             <div className="text-sm font-semibold" style={{ color: side === "A" ? "#ffd21f" : "#5b8cff" }}>TEAM {side} · {wins(side)} sets</div>

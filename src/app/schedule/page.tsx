@@ -74,12 +74,14 @@ function DayCard({ d, best, players, me }: { d: Day; best: boolean; players: Pla
           </div>
         </div>
       )}
-      <div className="mt-3 flex -space-x-2">
+      <div className="mt-3 flex gap-4 -space-x-2">
         {players
           .filter((p) => d.votes[p.id] === "available")
           .map((p) => (
             <span key={p.id} className="rounded-full ring-2 ring-surface">
-              <Avatar p={p} size={30} />
+              <span className="text-xs bg-brand line-clamp-1 max-w-20 px-2 py-1 rounded-2xl [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] transform-gpu dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset] shadow-2xl">
+                {p.name}
+              </span>
             </span>
           ))}
       </div>
@@ -122,7 +124,7 @@ export default function Schedule() {
     <div className="mx-auto max-w-3xl">
       <h1 className="text-2xl font-bold">Who can play this week?</h1>
       <p className="mb-4 text-sm text-mute">Tap your answer for each day. Everyone sees updates live.</p>
-      <AnimatedList delay={520} className="gap-3">
+      <AnimatedList delay={320} className="gap-3">
         {s.days.map((d) => (
           <DayCard key={d.date} d={d} best={d.date === bestDate && n(d, "available") > 0} players={s.players} me={me} />
         )).reverse()}

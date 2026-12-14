@@ -28,7 +28,7 @@ export default function Players() {
       {s.players.length === 0 && (
         <p className="text-sm text-mute">No players yet. New members appear here as they sign up.</p>
       )}
-      <AnimatedList delay={500} className="grid gap-3 sm:grid-cols-2 items-stretch">
+      <AnimatedList delay={300} className="grid gap-3 sm:grid-cols-2 items-stretch">
         {[...s.players].reverse().map((p) => (
           <div
             key={p.id}

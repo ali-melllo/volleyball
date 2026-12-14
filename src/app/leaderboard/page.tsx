@@ -57,7 +57,7 @@ export default function Leaderboard() {
         <span className="text-xs text-mute">Ranked by {cat.label.toLowerCase()}</span>
       </div>
 
-      <div className="-mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1">
+      <div className="-mx-1 mb-5 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {CATS.map((c) => {
           const on = cat.id === c.id;
           return (
