@@ -231,10 +231,14 @@ export default function Court() {
 
     const occ = s.court[key];
     if (mode === "team") { setTarget(key); return; }
-    if (occ && occ !== me) { say(`${byId[occ]?.name} already plays ${labelOf(key)}.`); return; }
-    if (occ === me) { void place(key, null); say("You left the court."); return; }
+    if (occ && occ !== me) { 
+      // say(`${byId[occ]?.name} already plays ${labelOf(key)}.`);
+       return; }
+    if (occ === me) { void place(key, null);
+      //  say("You left the court.");
+        return; }
     void place(key, me);
-    say(`You are now ${labelOf(key)} for Team ${key[0]}.`);
+    // say(`You are now ${labelOf(key)} for Team ${key[0]}.`);
   };
 
   const generate = () => {
