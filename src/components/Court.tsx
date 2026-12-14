@@ -254,7 +254,7 @@ export default function Court() {
       style={fitH ? { height: fitH } : undefined}
       className={`mx-auto flex max-w-md flex-col gap-2 md:max-w-lg ${fitH ? "" : "h-[calc(100dvh-13rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))]"}`}
     >
-      <div className="flex items-center backdrop-blur-2xl z-20 justify-between gap-2">
+      <div className="flex items-center z-20 justify-between gap-2">
         <div className="flex items-center gap-1.5" role="radiogroup" aria-label="Game type, set when the game was confirmed">
           {FORMAT_IDS.map((f) => (
             <button key={f} role="radio" aria-checked={g.format === f} disabled className={`rounded-full px-2.5 py-1 text-xs font-semibold disabled:cursor-not-allowed ${g.format === f ? "bg-ink text-bg" : "border border-line text-mute opacity-40"}`}>{f}</button>
@@ -264,7 +264,7 @@ export default function Court() {
         <button onClick={() => setOn(!on)} aria-pressed={on} className="flex w-18 justify-center items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-1 text-xs font-semibold">{on ? <Box size={14} /> : <Eye size={14} />}{on ? "3D" : "2D"}</button>
       </div>
 
-      <div className={cn(on ? "-mt-10" : "-mt-5", "relative min-h-0  flex-1 transition-all duration-500")} style={{ containerType: "size" }}>
+      <div className={cn(on ? "-mt-7 -translate-y-5" : "-mt-3", "relative min-h-0  flex-1 transition-all duration-500")} style={{ containerType: "size" }}>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }} className="absolute inset-0 grid place-items-center" style={{ perspective: 1100, perspectiveOrigin: "50% 40%" }}>
           <div className="transform-3d" style={courtStyle}>
             <div
@@ -382,7 +382,7 @@ export default function Court() {
         {msg && <div role="status" className="pointer-events-none absolute inset-x-0 top-1 flex justify-center"><span className="rounded-full bg-surface/95 px-3 py-1 text-xs text-ink shadow">{msg}</span></div>}
       </div>
 
-      <div className="grid grid-cols-[1fr_auto_auto] gap-2">
+      <div className="grid grid-cols-[1fr_auto_auto] gap-2 mb-3">
         <div className="relative grid grid-cols-2 rounded-2xl border border-line bg-surface p-1">
           {([["pick", "Pick position"], ["team", "Team formation"]] as const).map(([m, l]) => (
             <button key={m} onClick={() => setMode(m)} aria-pressed={mode === m} className={`relative rounded-xl py-2 text-xs font-medium transition-colors ${mode === m ? "text-white" : "text-mute"}`}>

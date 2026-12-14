@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
 :root{--brand:#1f5fd1;--bg:#f8f4ec;--surface:#ffffff;--ink:#1b1b20;--mute:#6c6c78;--line:#e6dfd2;--court:#efd3a2;--courtline:#ffffff;--free:#e2d9c8}
 .light{--brand:#1f5fd1;--bg:#f8f4ec;--surface:#ffffff;--ink:#1b1b20;--mute:#6c6c78;--line:#e6dfd2;--court:#efd3a2;--courtline:#ffffff;--free:#e2d9c8}
 .dark{--brand:#4a86f2;--bg:#0d0d10;--surface:#17171c;--ink:#f3f0e8;--mute:#9b9ba8;--line:#2a2a33;--court:#252a33;--courtline:#c7cad4;--free:#14151a}
