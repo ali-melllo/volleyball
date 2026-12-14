@@ -264,7 +264,7 @@ export default function Court() {
         <button onClick={() => setOn(!on)} aria-pressed={on} className="flex w-18 justify-center items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-1 text-xs font-semibold">{on ? <Box size={14} /> : <Eye size={14} />}{on ? "3D" : "2D"}</button>
       </div>
 
-      <div className={cn(on ? "-mt-15" : "-mt-5", "relative min-h-0  flex-1 transition-all duration-500")} style={{ containerType: "size" }}>
+      <div className={cn(on ? "-mt-10" : "-mt-5", "relative min-h-0  flex-1 transition-all duration-500")} style={{ containerType: "size" }}>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }} className="absolute inset-0 grid place-items-center" style={{ perspective: 1100, perspectiveOrigin: "50% 40%" }}>
           <div className="transform-3d" style={courtStyle}>
             <div
