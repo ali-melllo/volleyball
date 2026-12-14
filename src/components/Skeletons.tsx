@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
+import Skeleton  from "./Skeleton";
 
-export const Skeleton = ({ className }: { className?: string }) => <div aria-hidden className={cn("animate-pulse rounded-xl bg-line/70", className)} />;
 
 export const HeadingSkeleton = () => (
   <div role="status" aria-label="Loading"><Skeleton className="h-8 w-56" /><Skeleton className="mt-2 h-4 w-72 max-w-full" /></div>
@@ -20,6 +20,6 @@ export const PodiumSkeleton = () => (
 );
 export const CourtSkeleton = () => (
   <div className="mx-auto max-w-md space-y-3" role="status" aria-label="Loading court">
-    <Skeleton className="h-10" /><Skeleton className="h-10" /><Skeleton className="aspect-[360/520] w-full rounded-3xl" /><Skeleton className="h-12" />
+    <Skeleton className="h-10" /><Skeleton className="h-10" /><Skeleton className="aspect-360/520 w-full rounded-3xl" /><Skeleton className="h-12" />
   </div>
 );

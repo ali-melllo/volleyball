@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Skeleton } from "@/components/Skeletons";
+import { Skeleton } from "@/components/Skeleton";
 import { BRAND } from "@/config/brand";
 import Avatar from "@/components/Avatar";
 import { FORMATS } from "@/lib/formats";
@@ -37,7 +37,7 @@ export default function HomeLive() {
         </>
       ) : <p className="mt-6 text-sm text-white/80">No upcoming game yet. Open the schedule to plan one.</p>}
       <div className="mt-5 flex gap-3">
-        {best && <button onClick={() => vote(best.date, "available")} disabled={joined} className={cn(joined && "opacity-30!" ,"rounded-full bg-gold w-6/12  py-3 text-nowrap text-sm font-semibold text-black text-center transition active:scale-95 disabled:opacity-60")}>{joined ? "Joined Next Game" : "Join next game"}</button>}
+        {best && <button onClick={() => vote(best.date, "available")} disabled={joined} className={cn(joined && "opacity-30!", "rounded-full bg-gold w-6/12  py-3 text-nowrap text-sm font-semibold text-black text-center transition active:scale-95 disabled:opacity-60")}>{joined ? "Joined Next Game" : "Join next game"}</button>}
         <Link href="/schedule" className="rounded-full text-nowrap border border-white/40 px-6 py-3 text-sm font-medium text-white">View schedule</Link>
       </div>
       <section className="text-xs! mt-8 bg-bg [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] transform-gpu dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset] shadow-2xl rounded-2xl border border-line p-3 text-ink md:max-w-md">

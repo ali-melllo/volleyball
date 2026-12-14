@@ -3,8 +3,9 @@ import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Minus, Plus, RotateCcw, Save } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { HeadingSkeleton, Skeleton } from "@/components/Skeletons";
+import { HeadingSkeleton } from "@/components/Skeletons";
 import { useStore } from "@/lib/store";
+import Skeleton from "@/components/Skeleton";
 
 type Side = "A" | "B";
 interface Match { a: number; b: number; set: number; sets: { a: number; b: number }[]; setsToWin: 2 | 3; winner: Side | null }
