@@ -2,12 +2,29 @@
 import Image from "next/image";
 import HomeLive from "@/components/HomeLive";
 import { BRAND } from "@/config/brand";
+import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
+
+function useIsPWA() {
+  const [pwa, setPwa] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(display-mode: standalone)");
+    const check = () =>
+      setPwa(mq.matches || (window.navigator as any).standalone === true);
+    check();
+    mq.addEventListener?.("change", check);
+    return () => mq.removeEventListener?.("change", check);
+  }, []);
+  return pwa;
+}
 
 export default function Page() {
+  const pwa = useIsPWA();
+
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate -mt-10 flex min-h-[clamp(24rem,72svh,40rem)] flex-col justify-end overflow-hidden rounded-3xl bg-neutral-950 text-white"
+      className={cn(pwa ? "mt-0" : "-mt-10", "relative isolate flex min-h-[clamp(24rem,72svh,40rem)] flex-col justify-end overflow-hidden rounded-3xl bg-neutral-950 text-white")}
     >
       <Image
         src="/images/hero-night-court.png"
