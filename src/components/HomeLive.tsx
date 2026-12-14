@@ -6,6 +6,7 @@ import { BRAND } from "@/config/brand";
 import Avatar from "@/components/Avatar";
 import { FORMATS } from "@/lib/formats";
 import { useStore, type Day } from "@/lib/store";
+import { cn } from "@/lib/utils";
 
 export default function HomeLive() {
   const { s, me, vote } = useStore();
@@ -30,24 +31,24 @@ export default function HomeLive() {
       {best ? (
         <>
           <div className="mt-6 flex items-center gap-4" aria-label="Countdown to next game">
-            {parts.map(([u, v]) => <div className="flex gap-px" key={u}><div className="text-3xl flex font-bold tabular-nums md:text-5xl">{now ? String(v).padStart(2, "0") : "--"}</div><div className="text-xl mt-auto mb-1 md:text-3xl font-bold text-gray-500">{u}</div></div>)}
+            {parts.map(([u, v]) => <div className="flex gap-px items-center" key={u}><div className="text-2xl flex font-bold tabular-nums md:text-5xl">{now ? String(v).padStart(2, "0") : "--"}</div><div className="text-xl md:text-3xl font-bold text-gray-500">{u}</div></div>)}
           </div>
-          <p className="mt-3 text-sm text-nowrap text-white/80">{count(best)} of {s.players.length} players in for {best.date} at {BRAND.gameTime}{best.confirmed && <span className="ml-2 rounded-full bg-gold px-2 py-0.5 text-xs font-semibold text-black">{FORMATS[best.format].label}</span>}</p>
+          <p className="mt-3 text-xs text-nowrap text-white/80">{count(best)} of {s.players.length} players in for {best.date} at {BRAND.gameTime}{best.confirmed && <span className="ml-2 rounded-full bg-gold px-2 py-0.5 text-xs font-semibold text-black">{FORMATS[best.format].label}</span>}</p>
         </>
       ) : <p className="mt-6 text-sm text-white/80">No upcoming game yet. Open the schedule to plan one.</p>}
       <div className="mt-5 flex gap-3">
-        {best && <button onClick={() => vote(best.date, "available")} disabled={joined} className="rounded-full bg-gold w-6/12 px-6 py-3 text-sm font-semibold text-black transition active:scale-95 disabled:opacity-60">{joined ? "Join The Game" : "Join next game"}</button>}
+        {best && <button onClick={() => vote(best.date, "available")} disabled={joined} className={cn(joined && "opacity-30!" ,"rounded-full bg-gold w-6/12  py-3 text-nowrap text-sm font-semibold text-black text-center transition active:scale-95 disabled:opacity-60")}>{joined ? "Joined Next Game" : "Join next game"}</button>}
         <Link href="/schedule" className="rounded-full text-nowrap border border-white/40 px-6 py-3 text-sm font-medium text-white">View schedule</Link>
       </div>
-      <section className="mt-8 rounded-2xl border border-line bg-surface p-4 text-ink md:max-w-md">
+      <section className="text-xs! mt-8 bg-bg [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] transform-gpu dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset] shadow-2xl rounded-2xl border border-line p-3 text-ink md:max-w-md">
         <h2 className="mb-3 font-semibold">Top three by wins</h2>
         {top.length === 0 ? <p className="text-sm text-mute">No players yet.</p> : (
           <ol className="space-y-2">
             {top.map((p, i) => <li key={p.id} className="flex items-center gap-3">
               {/* <span className="w-5 font-bold text-brand">{i + 1}</span> */}
-              <Avatar p={p} /><span className="flex-1 text-sm font-medium">
+              <Avatar p={p} /><span className="flex-1 text-xs font-medium">
                 {p.name}{p.nick && <span className="text-mute"> “{p.nick}”</span>}</span>
-              <span className="text-sm">{p.wins} wins</span>
+              <span className="text-xs">{p.wins} wins</span>
             </li>
             )}
           </ol>

@@ -55,7 +55,7 @@ function Inner({ children }: { children: React.ReactNode }) {
         </nav>
         <div className="flex items-center justify-between gap-2"><UserMenu up />{themeBtn}</div>
       </aside>
-      <header className="flex items-center justify-between gap-2 px-4 pt-[calc(env(safe-area-inset-top)+1rem)] md:justify-end md:px-8 md:pt-4">        <div className="flex items-center text-lg gap-2 font-extrabold md:hidden">
+      <header className="sticky z-50 backdrop-blur-2xl top-0 pb-4 flex items-center justify-between gap-2 px-4 pt-[calc(env(safe-area-inset-top)+1rem)] md:justify-end md:px-8 md:pt-4">        <div className="flex items-center text-lg gap-2 font-extrabold md:hidden">
           <Image
             alt={"volleyball"}
             src={"/icons/logo.webp"}

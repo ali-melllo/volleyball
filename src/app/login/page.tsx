@@ -30,11 +30,11 @@ export default function Login() {
     <div className="grid min-h-dvh bg-bg lg:grid-cols-2">
      <PWAInstallModal />
 
-      <div className="relative h-70 overflow-hdden lg:h-auto">
+      <div className="relative h-70 lg:h-auto">
         <Image src="/images/hero-night-court.png" alt="" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_60%]" />
         
-        <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/50 to-bg/30" />
-        <div className="absolute inset-x-0 top-0 bg-linear-to-b h-40 from-bg via-bg/50 to-bg/30" />
+        <div className="absolute inset-0 hidden dark:block bg-linear-to-t from-bg via-bg/50 to-bg/30" />
+        <div className="absolute inset-x-0 top-0 bg-linear-to-b h-40 from-bg via-bg/30 dark:via-bg/50 to-transparent dark:to-bg/30" />
       
 
         <div className="relative flex h-full flex-col justify-center p-6 text-white z-20 lg:p-12">   
