@@ -24,8 +24,8 @@ export default function Login() {
     const msg = await (mode === "in" ? signIn(name, p) : signUp(name, p));
     setBusy(false); if (msg) setErr(msg);
   };
-  const field = "w-full rounded-2xl border border-line bg-bg py-3.5 pl-11 pr-4 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15";
-
+  const field =
+  "w-full rounded-2xl border border-line bg-bg py-3.5 pl-11 pr-4 text-base outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15 md:text-sm";
   return (
     <div className="grid min-h-dvh bg-bg lg:grid-cols-2">
      <PWAInstallModal />
@@ -33,7 +33,8 @@ export default function Login() {
       <div className="relative h-70 overflow-hdden lg:h-auto">
         <Image src="/images/hero-night-court.png" alt="" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_60%]" />
         
-        <div className="absolute inset-0 bg-linear-to-t from-black via-[#0a2a6b]/50 to-black/30" />
+        <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/50 to-bg/30" />
+        <div className="absolute inset-x-0 top-0 bg-linear-to-b h-40 from-bg via-bg/50 to-bg/30" />
       
 
         <div className="relative flex h-full flex-col justify-center p-6 text-white z-20 lg:p-12">   
