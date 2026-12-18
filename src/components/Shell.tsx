@@ -64,7 +64,7 @@ function Inner({ children }: { children: React.ReactNode }) {
             className="size-10"
           />
           {BRAND.name}
-          <span className="text-[10px] font-thin text-gray-500">v1.01</span>
+          <span className="text-[10px] font-thin text-gray-500">v1.02</span>
         </div>
         <div className="flex items-center gap-2"><span className="md:hidden"><UserMenu /></span>{<span className="md:hidden">{themeBtn}</span>}</div>
       </header>
