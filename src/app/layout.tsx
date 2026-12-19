@@ -28,14 +28,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${poppins.className} dark`}>
       <body>
-        {/* <div className="h-dvh w-full flex bg-bg [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] transform-gpu dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset] shadow-2xl justify-center items-center font-bold text-2xl">
-          Melllo Is Updating
-        </div> */}
-        <ThemeColorSync />
+        <div className="h-dvh w-full flex bg-bg [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] transform-gpu dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset] shadow-2xl justify-center items-center font-bold text-lg text-center">
+          The version 2 of volleyball app Is dropping Tonight at 10:30 PM, we will keep you updated
+        </div>
+        {/* <ThemeColorSync />
         <NavProgress />
         <Shell>{children}</Shell>
         <BottomNav />
-        <PwaRegister />
+        <PwaRegister /> */}
       </body>
     </html>
   );
